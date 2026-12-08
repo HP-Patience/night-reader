@@ -17,10 +17,10 @@
 
 ## 一眼看效果
 
-下面是在 RFA 中文页面上的真实 Chrome 截图。页面背景、导航、正文和侧栏一起切换到深色，新闻图片保留了原始色彩。
+下面是用原创虚构示例页截取的真实 Chrome 运行效果。背景、导航、正文和栏位一起切换到深色，原创插画保留自然色彩；示例不包含第三方页面、照片、人物或商标。
 
 <p align="center">
-  <img src="./assets/screenshots/rfa-night-mode.png" width="100%" alt="RFA 中文页面在夜读扩展下显示为深色模式">
+  <img src="./assets/screenshots/privacy-demo.png" width="100%" alt="原创虚构阅读页在夜读扩展下显示为深色模式，包含本地生成的夜间书桌插画">
 </p>
 
 控制面板可以快速切换当前网站、调节亮度，并决定是否跳过已经采用深色设计的页面。
@@ -112,7 +112,7 @@ night-reader/
 ├── icons/                 # 16 / 32 / 48 / 128 图标
 └── assets/
     ├── readme/            # README 首屏视觉
-    └── screenshots/       # 真实运行截图
+    └── screenshots/       # 原创演示截图
 ```
 
 ## 隐私

@@ -101,7 +101,6 @@
     const mediaContrast = 1 / contrast;
     const active = shouldApply();
 
-    root.classList.toggle("nm-site-rfa", host.endsWith("rfa.org"));
     root.style.setProperty("--nm-brightness", brightness.toFixed(3));
     root.style.setProperty("--nm-media-brightness", mediaBrightness.toFixed(3));
     root.style.setProperty("--nm-media-contrast", mediaContrast.toFixed(3));

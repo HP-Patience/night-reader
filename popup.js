@@ -69,10 +69,6 @@ function render() {
   elements.unavailable.hidden = state.supported;
   elements.settings.style.opacity = state.supported ? "1" : "0.45";
 
-  const isRfa = state.host.endsWith("rfa.org");
-  elements.engineLabel.lastChild.textContent = isRfa
-    ? " RFA 页面精修"
-    : " 智能夜间滤镜";
 }
 
 async function sendMessage(message) {
