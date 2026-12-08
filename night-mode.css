@@ -1,0 +1,48 @@
+:root[data-night-mode="on"] {
+  background-color: #f4f5f7 !important;
+  filter:
+    invert(1)
+    hue-rotate(180deg)
+    brightness(var(--nm-brightness, 0.92))
+    contrast(var(--nm-contrast, 0.96)) !important;
+}
+
+:root[data-night-mode="on"] img,
+:root[data-night-mode="on"] video,
+:root[data-night-mode="on"] canvas,
+:root[data-night-mode="on"] picture > img {
+  filter:
+    invert(1)
+    hue-rotate(180deg)
+    brightness(var(--nm-media-brightness, 1.087))
+    contrast(var(--nm-media-contrast, 1.042)) !important;
+}
+
+:root[data-night-mode="on"] img[src*=".svg" i] {
+  filter:
+    invert(1)
+    hue-rotate(180deg)
+    brightness(var(--nm-media-brightness, 1.087))
+    contrast(var(--nm-media-contrast, 1.042)) !important;
+}
+
+:root[data-night-mode="on"] input,
+:root[data-night-mode="on"] textarea,
+:root[data-night-mode="on"] select,
+:root[data-night-mode="on"] button {
+  text-shadow: none !important;
+}
+
+@media print {
+  :root[data-night-mode="on"] {
+    filter: none !important;
+    background: #fff !important;
+  }
+
+  :root[data-night-mode="on"] img,
+  :root[data-night-mode="on"] video,
+  :root[data-night-mode="on"] canvas,
+  :root[data-night-mode="on"] picture > img {
+    filter: none !important;
+  }
+}

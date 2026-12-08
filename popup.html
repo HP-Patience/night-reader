@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>夜读 · 夜间模式</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M20.1 15.4A8.5 8.5 0 0 1 8.6 3.9 8.5 8.5 0 1 0 20.1 15.4Z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">NIGHT READER</p>
+          <h1>夜读</h1>
+        </div>
+        <div id="status-pill" class="status-pill is-loading">
+          <span class="status-dot"></span>
+          <span id="status-text">检查中</span>
+        </div>
+      </header>
+
+      <section id="site-control" class="site-control">
+        <div class="site-copy">
+          <p class="control-label">当前网站</p>
+          <p id="domain" class="domain">正在读取页面…</p>
+        </div>
+        <label class="switch" aria-label="切换当前网站的夜间模式">
+          <input id="site-toggle" type="checkbox" disabled />
+          <span class="switch-track"></span>
+        </label>
+      </section>
+
+      <section id="unavailable" class="notice" hidden>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 8v4.5M12 16h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <p>Chrome 内置页面不支持扩展注入，请打开普通网页后使用。</p>
+      </section>
+
+      <section id="settings" class="settings">
+        <div class="setting-block">
+          <div class="setting-heading">
+            <label for="brightness">亮度</label>
+            <output id="brightness-value" for="brightness">92%</output>
+          </div>
+          <input
+            id="brightness"
+            class="range"
+            type="range"
+            min="70"
+            max="100"
+            step="1"
+            value="92"
+            aria-label="夜间模式亮度"
+          />
+          <div class="range-labels">
+            <span>柔和</span>
+            <span>清晰</span>
+          </div>
+        </div>
+
+        <div class="option-row">
+          <div>
+            <p>所有网站</p>
+            <span>关闭后暂停全局夜间模式</span>
+          </div>
+          <label class="switch switch-small" aria-label="切换所有网站夜间模式">
+            <input id="global-toggle" type="checkbox" />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="option-row">
+          <div>
+            <p>跳过深色页面</p>
+            <span>避免反转已经适配夜间的网站</span>
+          </div>
+          <label class="switch switch-small" aria-label="深色网页自动跳过">
+            <input id="dark-skip-toggle" type="checkbox" />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="engine-label">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+          </svg>
+          智能夜间滤镜
+        </span>
+        <span id="shortcut" class="shortcut">Alt + Shift + D</span>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

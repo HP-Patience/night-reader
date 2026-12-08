@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="360" viewBox="0 0 1200 360"
+     role="img" aria-labelledby="title desc">
+  <title id="title">夜读 Night Reader Chrome 夜间模式扩展</title>
+  <desc id="desc">夜读把亮白网页切换为低眩光深色界面，同时保留照片、视频和画布的自然色彩。</desc>
+
+  <defs>
+    <clipPath id="browser-content">
+      <rect x="680" y="96" width="452" height="220" rx="0"/>
+    </clipPath>
+    <clipPath id="hero-frame">
+      <rect x="1" y="1" width="1198" height="358" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#hero-frame)">
+    <rect width="1200" height="360" fill="#07101a"/>
+    <rect x="790" width="410" height="360" fill="#0a1420"/>
+    <path d="M0 300H1200" stroke="#1b2a3a" stroke-width="1"/>
+
+    <g id="brand">
+      <g transform="translate(64 48)">
+        <path d="M22.1 24.5A12.6 12.6 0 0 1 6.4 6.2 12.6 12.6 0 1 0 22.1 24.5Z"
+              fill="#F2C879"/>
+        <text x="35" y="20" fill="#AAB6C5"
+              font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+              font-size="18" font-weight="600" letter-spacing="1.7">
+          CHROME EXTENSION / MANIFEST V3
+        </text>
+      </g>
+
+      <text x="64" y="148" fill="#F4F7FA"
+            font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei UI, sans-serif"
+            font-size="76" font-weight="750" letter-spacing="2">
+        夜读
+      </text>
+      <text x="236" y="144" fill="#F2C879"
+            font-family="Georgia, Times New Roman, serif"
+            font-size="24" font-weight="700" letter-spacing="5">
+        NIGHT READER
+      </text>
+
+      <text x="65" y="193" fill="#DCE4ED"
+            font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei UI, sans-serif"
+            font-size="25" font-weight="600">
+        把亮白网页，变成安静的深色阅读空间。
+      </text>
+      <text x="65" y="224" fill="#91A0B2"
+            font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei UI, sans-serif"
+            font-size="20" font-weight="400">
+        照片、视频与画布保持自然色彩。
+      </text>
+
+      <g id="features" transform="translate(64 258)"
+         font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei UI, sans-serif"
+         font-size="19" font-weight="500">
+        <circle cx="4" cy="-6" r="4" fill="#78C6A3"/>
+        <text x="18" y="0" fill="#C8D2DE">当前网站启停</text>
+        <rect x="154" y="-23" width="1" height="25" fill="#2A3A4C"/>
+        <circle cx="181" cy="-6" r="4" fill="#F2C879"/>
+        <text x="195" y="0" fill="#C8D2DE">亮度调节</text>
+        <rect x="303" y="-23" width="1" height="25" fill="#2A3A4C"/>
+        <circle cx="330" cy="-6" r="4" fill="#78C6A3"/>
+        <text x="344" y="0" fill="#C8D2DE">深色页面跳过</text>
+      </g>
+
+      <text x="64" y="326" fill="#657589"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="18" font-weight="500" letter-spacing="1.2">
+        LOCAL ONLY  /  NO TRACKING  /  ALT + SHIFT + D
+      </text>
+    </g>
+
+    <g id="browser-proof">
+      <rect x="675" y="66" width="486" height="268" rx="20" fill="#050A10" opacity="0.55"/>
+      <rect x="662" y="52" width="486" height="268" rx="20"
+            fill="#0E1824" stroke="#304154" stroke-width="1.5"/>
+
+      <path d="M662 72a20 20 0 0 1 20-20h446a20 20 0 0 1 20 20v24H662Z"
+            fill="#111E2B"/>
+      <circle cx="685" cy="74" r="5" fill="#EE7C78"/>
+      <circle cx="704" cy="74" r="5" fill="#F2C879"/>
+      <circle cx="723" cy="74" r="5" fill="#78C6A3"/>
+
+      <rect x="744" y="63" width="318" height="22" rx="6" fill="#09131E"/>
+      <text x="758" y="79" fill="#8291A3"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="15">
+        rfa.org/mandarin/
+      </text>
+      <circle cx="1120" cy="74" r="7" fill="#F2C879"/>
+
+      <g clip-path="url(#browser-content)">
+        <rect x="680" y="96" width="226" height="220" fill="#F4F5F6"/>
+        <rect x="906" y="96" width="226" height="220" fill="#090F16"/>
+
+        <g id="light-page">
+          <rect x="680" y="96" width="226" height="30" fill="#E5E8EB"/>
+          <circle cx="699" cy="111" r="9" fill="#7DBF57"/>
+          <path d="M697 103c7 0 12 5 12 11 0 3-1 5-3 7 1-7-4-12-11-12 0-2 1-4 2-6Z"
+                fill="#E5E8EB"/>
+          <text x="714" y="116" fill="#4C555E"
+                font-family="Georgia, serif" font-size="13" font-weight="700">RFA</text>
+          <rect x="796" y="108" width="100" height="6" rx="3" fill="#AAB1B8"/>
+
+          <rect x="696" y="140" width="149" height="8" rx="4" fill="#39414A"/>
+          <rect x="696" y="155" width="190" height="8" rx="4" fill="#39414A"/>
+          <rect x="696" y="175" width="194" height="55" rx="3" fill="#C8CDD2"/>
+          <rect x="703" y="181" width="78" height="43" fill="#9B9F9F"/>
+          <rect x="788" y="181" width="95" height="43" fill="#B4AFA6"/>
+
+          <rect x="696" y="242" width="181" height="6" rx="3" fill="#A3AAB1"/>
+          <rect x="696" y="255" width="190" height="6" rx="3" fill="#A3AAB1"/>
+          <rect x="696" y="268" width="164" height="6" rx="3" fill="#A3AAB1"/>
+          <rect x="696" y="281" width="181" height="6" rx="3" fill="#A3AAB1"/>
+        </g>
+
+        <g id="dark-page">
+          <rect x="906" y="96" width="226" height="30" fill="#0D1620"/>
+          <circle cx="925" cy="111" r="9" fill="#7DBF57"/>
+          <path d="M923 103c7 0 12 5 12 11 0 3-1 5-3 7 1-7-4-12-11-12 0-2 1-4 2-6Z"
+                fill="#0D1620"/>
+          <text x="940" y="116" fill="#E8EDF3"
+                font-family="Georgia, serif" font-size="13" font-weight="700">RFA</text>
+          <rect x="1022" y="108" width="100" height="6" rx="3" fill="#647386"/>
+
+          <rect x="922" y="140" width="149" height="8" rx="4" fill="#EDF1F5"/>
+          <rect x="922" y="155" width="190" height="8" rx="4" fill="#EDF1F5"/>
+          <rect x="922" y="175" width="194" height="55" rx="3" fill="#26313B"/>
+          <rect x="929" y="181" width="78" height="43" fill="#6A5150"/>
+          <rect x="1014" y="181" width="95" height="43" fill="#53626D"/>
+
+          <rect x="922" y="242" width="181" height="6" rx="3" fill="#B8C2CD"/>
+          <rect x="922" y="255" width="190" height="6" rx="3" fill="#B8C2CD"/>
+          <rect x="922" y="268" width="164" height="6" rx="3" fill="#B8C2CD"/>
+          <rect x="922" y="281" width="181" height="6" rx="3" fill="#B8C2CD"/>
+        </g>
+      </g>
+
+      <path d="M906 96V316" stroke="#F2C879" stroke-width="1.5" opacity="0.48"/>
+      <circle cx="906" cy="202" r="22" fill="#F2C879"/>
+      <path d="M913.5 210.2a10 10 0 0 1-12.7-15 10 10 0 1 0 12.7 15Z" fill="#07101A"/>
+
+      <rect x="680" y="316" width="452" height="4" fill="#07101A"/>
+      <circle cx="1115" cy="305" r="5" fill="#78C6A3"/>
+      <text x="1099" y="311" fill="#9BABBA" text-anchor="end"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="14" font-weight="600">
+        NIGHT MODE ON
+      </text>
+    </g>
+  </g>
+</svg>
