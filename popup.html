@@ -79,6 +79,13 @@
           </label>
         </div>
 
+        <details class="exclusions">
+          <summary>网页排除列表 <span id="exclude-count">0</span></summary>
+          <button id="exclude-page" class="exclude-add" type="button" disabled>排除当前页及子路径</button>
+          <ul id="exclude-list" class="exclude-list" aria-label="已排除的网址" hidden></ul>
+          <p id="exclude-error" class="exclude-error" role="alert" hidden>未能保存，请重试。</p>
+        </details>
+
         <div class="option-row">
           <div>
             <p>跳过深色页面</p>
@@ -91,6 +98,17 @@
         </div>
       </section>
 
+      <section class="update-section" aria-label="扩展更新">
+        <div class="update-row">
+          <span id="installed-version" class="installed-version"></span>
+          <button id="check-update" class="update-action" type="button">检查更新</button>
+        </div>
+        <div class="update-row">
+          <p id="update-status" role="status"></p>
+          <a id="update-download" class="update-action" target="_blank" rel="noopener noreferrer" hidden></a>
+        </div>
+      </section>
+
       <footer class="footer">
         <span id="engine-label">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -99,9 +117,11 @@
           </svg>
           智能夜间滤镜
         </span>
-        <span id="shortcut" class="shortcut">Alt + Shift + D</span>
+        <kbd id="shortcut" class="shortcut" title="切换当前网站的夜间模式" hidden></kbd>
       </footer>
     </main>
+    <script src="url-rules.js"></script>
+    <script src="updates.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

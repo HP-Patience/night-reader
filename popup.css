@@ -67,6 +67,7 @@ input {
 .site-control,
 .notice,
 .settings,
+.update-section,
 .footer {
   position: relative;
   z-index: 1;
@@ -392,6 +393,143 @@ h1 {
 
 .option-row .switch {
   margin-left: auto;
+}
+
+.exclusions {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.exclusions summary {
+  padding: 11px 8px 11px 0;
+  color: var(--text);
+  cursor: pointer;
+}
+
+#exclude-count {
+  float: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.exclude-add,
+.exclude-remove {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.exclude-add {
+  min-height: 32px;
+  margin-bottom: 9px;
+  padding: 5px 9px;
+}
+
+.exclude-add:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.exclusions :is(summary, button):focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.exclude-list {
+  overflow: auto;
+  max-height: 138px;
+  margin: 0 0 9px;
+  padding: 0 4px;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.exclude-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+}
+
+.exclude-list span {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.exclude-remove {
+  flex: 0 0 auto;
+  min-height: 28px;
+  padding: 2px 6px;
+}
+
+.exclude-error {
+  margin: 0 0 9px;
+  color: #ffac9c;
+}
+
+.update-section {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.update-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.installed-version {
+  font-variant-numeric: tabular-nums;
+}
+
+#update-status {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.update-action {
+  display: inline-grid;
+  min-height: 30px;
+  padding: 4px 8px;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--panel);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.update-action[hidden] {
+  display: none;
+}
+
+.update-action:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.update-action:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.update-row + .update-row:has(:not(:empty):not([hidden])) {
+  margin-top: 8px;
 }
 
 .footer {

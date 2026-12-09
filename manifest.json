@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "夜读 · 夜间模式",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "把亮白网页变成舒适的深色阅读模式，图片保持自然色彩。",
   "permissions": [
     "activeTab",
@@ -38,6 +38,7 @@
         "night-mode.css"
       ],
       "js": [
+        "url-rules.js",
         "content.js"
       ],
       "run_at": "document_start"

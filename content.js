@@ -4,6 +4,7 @@
     nmBrightness: 92,
     nmContrast: 96,
     nmExcludedSites: [],
+    nmExcludedUrls: [],
     nmSkipNativeDark: true
   };
 
@@ -84,8 +85,11 @@
 
   function shouldApply() {
     const isExcluded = settings.nmExcludedSites.includes(host);
+    const urlExcluded = settings.nmExcludedUrls.some((rule) =>
+      NightReaderRules.matches(rule, location.href)
+    );
     const skipBecauseDark = settings.nmSkipNativeDark && nativeDark;
-    return settings.nmEnabled && !isExcluded && !skipBecauseDark;
+    return settings.nmEnabled && !isExcluded && !urlExcluded && !skipBecauseDark;
   }
 
   function applySettings() {
@@ -153,17 +157,16 @@
 
   async function loadSettings() {
     const stored = await chrome.storage.local.get(Object.keys(DEFAULTS));
-
     for (const [key, value] of Object.entries(DEFAULTS)) {
       settings[key] = stored[key] ?? value;
     }
-
-    if (!Array.isArray(settings.nmExcludedSites)) {
-      settings.nmExcludedSites = [];
+    for (const key of ["nmExcludedSites", "nmExcludedUrls"]) {
+      if (!Array.isArray(settings[key])) settings[key] = [];
     }
-
     applySettings();
   }
+
+  const loaded = loadSettings();
 
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (!message || typeof message.type !== "string") {
@@ -171,6 +174,7 @@
     }
 
     const respond = async () => {
+      await loaded;
       switch (message.type) {
         case "NM_GET_STATE":
           return getPublicState();
@@ -213,7 +217,7 @@
 
     for (const key of Object.keys(DEFAULTS)) {
       if (changes[key]) {
-        settings[key] = changes[key].newValue;
+        settings[key] = changes[key].newValue ?? DEFAULTS[key];
       }
     }
 
@@ -225,7 +229,7 @@
     applySettings();
   }
 
-  loadSettings();
+  window.navigation?.addEventListener("currententrychange", applySettings);
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", finishPageInspection, {
