@@ -3,7 +3,8 @@ const DEFAULTS = {
   nmBrightness: 92,
   nmContrast: 96,
   nmExcludedSites: [],
-  nmSkipNativeDark: true
+  nmSkipNativeDark: true,
+  nmInvertMedia: true
 };
 
 chrome.runtime.onInstalled.addListener(async () => {

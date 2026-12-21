@@ -5,7 +5,8 @@
     nmContrast: 96,
     nmExcludedSites: [],
     nmExcludedUrls: [],
-    nmSkipNativeDark: true
+    nmSkipNativeDark: true,
+    nmInvertMedia: true
   };
 
   const root = document.documentElement;
@@ -109,6 +110,12 @@
     root.style.setProperty("--nm-media-brightness", mediaBrightness.toFixed(3));
     root.style.setProperty("--nm-media-contrast", mediaContrast.toFixed(3));
     root.style.setProperty("--nm-contrast", contrast.toFixed(3));
+    root.style.setProperty(
+      "--nm-media-filter",
+      settings.nmInvertMedia
+        ? "invert(1) hue-rotate(180deg) brightness(var(--nm-media-brightness, 1.087)) contrast(var(--nm-media-contrast, 1.042))"
+        : "none"
+    );
 
     if (active) {
       root.dataset.nightMode = "on";
@@ -126,7 +133,8 @@
       pageApplied: shouldApply(),
       nativeDark,
       brightness: Number(settings.nmBrightness),
-      skipNativeDark: settings.nmSkipNativeDark
+      skipNativeDark: settings.nmSkipNativeDark,
+      invertMedia: settings.nmInvertMedia
     };
   }
 
@@ -194,6 +202,10 @@
         case "NM_SET_SKIP_NATIVE_DARK":
           return saveSettings({
             nmSkipNativeDark: Boolean(message.enabled)
+          });
+        case "NM_SET_INVERT_MEDIA":
+          return saveSettings({
+            nmInvertMedia: Boolean(message.enabled)
           });
         default:
           return null;

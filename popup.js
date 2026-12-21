@@ -7,7 +7,8 @@ const state = {
   nativeDark: false,
   excludedUrls: [],
   brightness: 92,
-  skipNativeDark: true
+  skipNativeDark: true,
+  invertMedia: true
 };
 
 const elements = {
@@ -20,6 +21,7 @@ const elements = {
   brightnessValue: document.querySelector("#brightness-value"),
   globalToggle: document.querySelector("#global-toggle"),
   darkSkipToggle: document.querySelector("#dark-skip-toggle"),
+  invertMediaToggle: document.querySelector("#invert-media-toggle"),
   excludePage: document.querySelector("#exclude-page"),
   excludeCount: document.querySelector("#exclude-count"),
   excludeList: document.querySelector("#exclude-list"),
@@ -76,6 +78,7 @@ function render() {
   elements.siteToggle.disabled = !state.supported;
   elements.globalToggle.checked = state.globalEnabled;
   elements.darkSkipToggle.checked = state.skipNativeDark;
+  elements.invertMediaToggle.checked = state.invertMedia;
   elements.brightness.value = String(state.brightness);
   elements.brightnessValue.textContent = `${state.brightness}%`;
   updateRangeTrack(state.brightness);
@@ -239,6 +242,20 @@ elements.darkSkipToggle.addEventListener("change", async () => {
   render();
 });
 
+elements.invertMediaToggle.addEventListener("change", async () => {
+  state.invertMedia = elements.invertMediaToggle.checked;
+  const response = await sendMessage({
+    type: "NM_SET_INVERT_MEDIA",
+    enabled: state.invertMedia
+  });
+
+  if (response) {
+    Object.assign(state, response);
+  }
+
+  render();
+});
+
 elements.brightness.addEventListener("input", () => {
   const value = Number(elements.brightness.value);
   elements.brightnessValue.textContent = `${value}%`;
@@ -272,6 +289,9 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   }
   if (changes.nmSkipNativeDark) {
     state.skipNativeDark = changes.nmSkipNativeDark.newValue;
+  }
+  if (changes.nmInvertMedia) {
+    state.invertMedia = changes.nmInvertMedia.newValue;
   }
   if (changes.nmExcludedSites) {
     const excluded = changes.nmExcludedSites.newValue || [];

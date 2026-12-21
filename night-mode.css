@@ -11,19 +11,19 @@
 :root[data-night-mode="on"] video,
 :root[data-night-mode="on"] canvas,
 :root[data-night-mode="on"] picture > img {
-  filter:
-    invert(1)
-    hue-rotate(180deg)
-    brightness(var(--nm-media-brightness, 1.087))
-    contrast(var(--nm-media-contrast, 1.042)) !important;
+  filter: var(
+    --nm-media-filter,
+    invert(1) hue-rotate(180deg) brightness(var(--nm-media-brightness, 1.087))
+      contrast(var(--nm-media-contrast, 1.042))
+  ) !important;
 }
 
 :root[data-night-mode="on"] img[src*=".svg" i] {
-  filter:
-    invert(1)
-    hue-rotate(180deg)
-    brightness(var(--nm-media-brightness, 1.087))
-    contrast(var(--nm-media-contrast, 1.042)) !important;
+  filter: var(
+    --nm-media-filter,
+    invert(1) hue-rotate(180deg) brightness(var(--nm-media-brightness, 1.087))
+      contrast(var(--nm-media-contrast, 1.042))
+  ) !important;
 }
 
 :root[data-night-mode="on"] input,
